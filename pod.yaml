@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: myapp-todo
+  labels:
+    app: todo
+spec:
+  containers:
+    - name: myapp-todo
+      image: souravkuila12345/todo-app:1.0
+      ports:
+        - containerPort: 80
+      volumeMounts:
+        - mountPath: "/app/data"
+          name: todo-storage
+  volumes:
+    - name: todo-storage
+      persistentVolumeClaim:
+        claimName: todo-pvc
